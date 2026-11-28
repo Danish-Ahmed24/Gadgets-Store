@@ -4,28 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gadgets Store — Precision Everyday Hardware</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121212'/%3E%3Ccircle cx='22' cy='10' r='5' fill='%23F15353'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/styles.css?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5F5F0' stroke='%23095028' stroke-width='2'/%3E%3Cpath d='M16 7v18M8.2 11.5l15.6 9M23.8 11.5l-15.6 9' stroke='%23095028' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css?v=8">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <div class="top-utility">
-    <div class="container utility-inner">
-      <div class="utility-left">
-        <span>English</span>
-        <span>USD ($)</span>
-      </div>
-      <div class="utility-right">
-        <span>Free Standard Shipping</span>
-        <span>Use code <strong>SAVE10</strong> for 10% off</span>
-      </div>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="container header-inner">
       <a href="#catalog" class="brand" id="brand-home" data-testid="brand-logo">
+        <span class="brand-emblem" aria-hidden="true">✳</span>
         <span class="brand-name">GADGETS STORE</span>
       </a>
 
@@ -49,7 +40,7 @@
         </div>
 
         <button type="button" class="cart-trigger" id="open-cart-btn" data-testid="header-cart-btn" aria-label="Open shopping cart">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="9" cy="21" r="1"></circle>
             <circle cx="20" cy="21" r="1"></circle>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
@@ -66,109 +57,101 @@
   <main id="main-content" class="site-main">
     <!-- VIEW 1: PRODUCT CATALOG -->
     <section id="view-catalog" class="view container" data-view="catalog">
-      <!-- Paperpillar-inspired Editorial Bento Hero -->
-      <div class="hero-bento">
-        <div class="hero-main">
-          <div class="hero-main-copy">
-            <span class="hero-tag">2026 HARDWARE EDITION</span>
-            <h1 class="hero-display">Precision Everyday Tech</h1>
-            <p class="hero-lead">Curated studio audio, wearables, peripherals, and smart gear — apply <code>SAVE10</code> in cart for 10% off.</p>
-            <div class="hero-actions">
-              <a href="#catalog-grid-section" class="btn btn-pill-dark">EXPLORE COLLECTION</a>
-              <span class="hero-count tabular-nums" id="catalog-summary" data-testid="catalog-count">Loading catalog…</span>
-            </div>
+      <div class="split-studio-hero">
+        <div class="split-copy">
+          <p class="studio-eyebrow">2026 STUDIO COLLECTION · FREE STANDARD SHIPPING</p>
+          <h1 class="studio-display">Precision hardware built for <em>everyday clarity</em></h1>
+          <p class="studio-lead">Curated studio audio, wearables, peripherals, and smart gear — apply <code>SAVE10</code> in cart for 10% off.</p>
+          <div class="studio-cta-row">
+            <a href="#catalog-grid-section" class="btn btn-primary btn-sm">Explore Catalog</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-quick-category="Audio">Studio Audio</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-quick-category="Wearables">Wearables</button>
           </div>
-          <img class="hero-feature-img" src="/assets/products/pronoise-anc-headphones.jpg" alt="ProNoise ANC Headphones">
+          <p class="studio-meta-line">
+            <span class="hero-count tabular-nums" id="catalog-summary" data-testid="catalog-count">Loading catalog…</span>
+          </p>
         </div>
 
-        <div class="hero-side">
-          <button type="button" class="hero-mini-card hero-mini-slate" data-quick-category="Audio">
-            <div class="hero-mini-text">
-              <span class="hero-mini-label">SPOTLIGHT</span>
-              <strong>Studio<br>Audio</strong>
-            </div>
-            <img src="/assets/products/pulsebuds-mini-earbuds.jpg" alt="" aria-hidden="true">
-          </button>
-
-          <button type="button" class="hero-mini-card hero-mini-coral" data-quick-category="Wearables">
-            <div class="hero-mini-text">
-              <span class="hero-mini-label">DAILY ACTIVE</span>
-              <strong>Smart<br>Wearables</strong>
-            </div>
-            <img src="/assets/products/chronofit-oled-smartwatch.jpg" alt="" aria-hidden="true">
-          </button>
+        <div class="split-visual">
+          <img class="studio-hero-img" src="/assets/products/pronoise-anc-headphones.jpg" alt="ProNoise ANC Headphones">
+          <div class="split-caption">
+            <span>01 / STUDIO ACOUSTICS</span>
+            <span>ANODIZED ALUMINUM · 40H ANC</span>
+          </div>
         </div>
       </div>
 
-      <div id="catalog-grid-section" class="catalog-section-head">
-        <h2 class="section-display">Trending Hardware</h2>
-        <div class="category-strip" id="category-pills" role="group" aria-label="Filter by category" data-testid="category-pills">
+      <div id="catalog-grid-section" class="catalog-section">
+        <div class="catalog-head-row">
+          <h2 class="section-serif">Featured hardware, <em>ready to ship</em></h2>
+          <div class="category-strip" id="category-pills" role="group" aria-label="Filter by category" data-testid="category-pills">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <search class="filter-bar" aria-label="Search and filter products">
+          <form id="filter-form" class="filter-form" novalidate>
+            <div class="filter-top-row">
+              <div class="search-cluster">
+                <label for="search-input" class="visually-hidden">Search products</label>
+                <div class="search-input-wrap">
+                  <input
+                    type="search"
+                    id="search-input"
+                    name="q"
+                    placeholder="Search hardware (e.g. ANC, USB-C, Pulse)…"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    data-testid="search-input"
+                  >
+                  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+                <label class="case-toggle" title="Toggle exact case matching">
+                  <input type="checkbox" id="case-sensitive-toggle" name="case_sensitive" data-testid="case-sensitive-toggle">
+                  <span>Match Case (Aa)</span>
+                </label>
+              </div>
+
+              <div class="filter-controls">
+                <div class="price-range">
+                  <label for="min-price" class="inline-label">Min $</label>
+                  <input type="text" inputmode="decimal" id="min-price" name="min_price" placeholder="0" data-testid="min-price-input">
+                  <span class="range-sep" aria-hidden="true">–</span>
+                  <label for="max-price" class="inline-label">Max $</label>
+                  <input type="text" inputmode="decimal" id="max-price" name="max_price" placeholder="300" data-testid="max-price-input">
+                </div>
+
+                <label class="stock-toggle">
+                  <input type="checkbox" id="in-stock-toggle" name="in_stock_only" data-testid="in-stock-toggle">
+                  <span>In stock only</span>
+                </label>
+
+                <div class="sort-wrap">
+                  <label for="sort-select" class="inline-label">Sort</label>
+                  <select id="sort-select" name="sort" data-testid="sort-select">
+                    <option value="featured">Featured</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="name_asc">Name: A to Z</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-sm" data-testid="apply-filters-btn">Apply</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="reset-filters-btn" data-testid="reset-filters-btn">Reset</button>
+              </div>
+            </div>
+
+            <div id="filter-error" class="inline-alert is-error" role="alert" hidden data-testid="filter-error"></div>
+          </form>
+        </search>
+
+        <div id="product-grid" class="product-grid" data-testid="product-grid" aria-live="polite">
           <!-- Populated dynamically -->
         </div>
-      </div>
-
-      <search class="filter-bar" aria-label="Search and filter products">
-        <form id="filter-form" class="filter-form" novalidate>
-          <div class="filter-top-row">
-            <div class="search-cluster">
-              <label for="search-input" class="visually-hidden">Search products</label>
-              <div class="search-input-wrap">
-                <input
-                  type="search"
-                  id="search-input"
-                  name="q"
-                  placeholder="Search here (e.g. ANC, USB-C, Pulse)…"
-                  autocorrect="off"
-                  autocapitalize="none"
-                  spellcheck="false"
-                  data-testid="search-input"
-                >
-                <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </div>
-              <label class="case-toggle" title="Toggle exact case matching">
-                <input type="checkbox" id="case-sensitive-toggle" name="case_sensitive" data-testid="case-sensitive-toggle">
-                <span>Match Case (Aa)</span>
-              </label>
-            </div>
-
-            <div class="filter-controls">
-              <div class="price-range">
-                <label for="min-price" class="inline-label">Min $</label>
-                <input type="text" inputmode="decimal" id="min-price" name="min_price" placeholder="0" data-testid="min-price-input">
-                <span class="range-sep" aria-hidden="true">–</span>
-                <label for="max-price" class="inline-label">Max $</label>
-                <input type="text" inputmode="decimal" id="max-price" name="max_price" placeholder="300" data-testid="max-price-input">
-              </div>
-
-              <label class="stock-toggle">
-                <input type="checkbox" id="in-stock-toggle" name="in_stock_only" data-testid="in-stock-toggle">
-                <span>In stock only</span>
-              </label>
-
-              <div class="sort-wrap">
-                <label for="sort-select" class="inline-label">Sort</label>
-                <select id="sort-select" name="sort" data-testid="sort-select">
-                  <option value="featured">Featured</option>
-                  <option value="price_asc">Price: Low to High</option>
-                  <option value="price_desc">Price: High to Low</option>
-                  <option value="name_asc">Name: A to Z</option>
-                </select>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-sm" data-testid="apply-filters-btn">Apply</button>
-              <button type="button" class="btn btn-ghost btn-sm" id="reset-filters-btn" data-testid="reset-filters-btn">Reset</button>
-            </div>
-          </div>
-
-          <div id="filter-error" class="inline-alert is-error" role="alert" hidden data-testid="filter-error"></div>
-        </form>
-      </search>
-
-      <div id="product-grid" class="product-grid" data-testid="product-grid" aria-live="polite">
-        <!-- Populated dynamically -->
       </div>
     </section>
 
