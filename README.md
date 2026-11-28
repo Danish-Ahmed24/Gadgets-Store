@@ -20,27 +20,27 @@
 ### 1. Editorial Storefront & Modern Filter Bar
 Monumental Swiss masthead (`GADGETS STORE`), custom geometric `[G]` monogram logo and favicon (`frontend/assets/brand/`), category filter strip, and a uniform 40px search, price-range, stock, and sort toolbar.
 
-![Gadgets Store Masthead and Filter Bar](docs/screenshots/01-hero-and-catalog.png)
+![Gadgets Store Masthead and Filter Bar](docs/screenshots/01-storefront-editorial.png)
 
 ### 2. Curated Product Grid & Real-Time Stock Boundaries
 All 10 studio-lit hardware items with category tags, deterministic inventory badges (`In Stock`, `Low Stock`, `Out of Stock`), quantity selectors, and instant cart controls.
 
-![Product Catalog Grid](docs/screenshots/02-catalog-grid.png)
+![Product Catalog Grid](docs/screenshots/02-product-grid.png)
 
 ### 3. Slide-Over Shopping Bag & Promo Engine (`SAVE10`)
 Native `<dialog>` drawer with persistent SQLite cart items, stock-cap enforcement, and live promo-code discount recalculation.
 
-![Shopping Bag Drawer with SAVE10](docs/screenshots/03-cart-drawer.png)
+![Shopping Bag Drawer with SAVE10](docs/screenshots/03-shopping-bag.png)
 
 ### 4. Architectural Two-Column Checkout & Sticky Summary
 Shipping and payment form validation paired with a sticky order breakdown and atomic SQLite transaction stock deduction (`BEGIN IMMEDIATE`).
 
-![Checkout View](docs/screenshots/04-checkout.png)
+![Checkout View](docs/screenshots/04-checkout-summary.png)
 
 ### 5. Order History & Deterministic Test State Reset (`BS-1` to `BS-6`)
 Receipt history showing masked card digits alongside a collapsible footer reset panel for deterministic 1-click baseline restoration.
 
-![Order History and Test State Reset Controls](docs/screenshots/05-orders-and-qa.png)
+![Order History and Test State Reset Controls](docs/screenshots/05-order-history.png)
 
 ---
 
