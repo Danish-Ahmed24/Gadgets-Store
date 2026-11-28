@@ -7,7 +7,6 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from backend import bugs_config
 from backend.auth import require_current_user, utc_now_iso
 from backend.database import get_db
 from backend.models import (
@@ -173,20 +172,11 @@ def add_cart_item(
         existing_qty = int(existing["quantity"]) if existing else 0
         new_qty = existing_qty + payload.quantity
 
-        # BUG-02 (FR-9): When enabled, validates incoming quantity <= stock only,
-        # ignoring existing cart quantity and allowing cumulative stock bypass.
-        if bugs_config.BUG_CART_ADD_IGNORES_EXISTING_QTY_STOCK:
-            if payload.quantity > available_stock:
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"Requested quantity exceeds available stock ({available_stock} available).",
-                )
-        else:
-            if new_qty > available_stock:
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"Requested quantity exceeds available stock ({available_stock} available; {existing_qty} already in cart).",
-                )
+        if payload.quantity > available_stock:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Requested quantity exceeds available stock ({available_stock} available).",
+            )
 
         if existing:
             conn.execute(
@@ -288,12 +278,7 @@ def apply_promo(
                 detail="Cannot apply promo code to an empty cart.",
             )
 
-        # BUG-01 (FR-14): When enabled, skips .strip().upper() normalization on promo code lookup.
-        lookup_code = (
-            payload.code
-            if bugs_config.BUG_PROMO_NO_TRIM_OR_CASE_NORMALIZATION
-            else payload.code.strip().upper()
-        )
+        lookup_code = payload.code
 
         promo = conn.execute(
             "SELECT * FROM promo_codes WHERE code = ?", (lookup_code,)

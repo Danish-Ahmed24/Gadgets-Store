@@ -1,4 +1,4 @@
-"""FastAPI application entry point for Gadgets Store (SQE Edition)."""
+"""FastAPI application entry point for Gadgets Store."""
 
 from __future__ import annotations
 
@@ -32,8 +32,8 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Gadgets Store API (SQE Edition)",
-    description="Local-first Mini E-Commerce Storefront engineered for Software Quality Engineering testing.",
+    title="Gadgets Store API",
+    description="Local-first Mini E-Commerce Storefront selling tech gadgets.",
     version="1.0.0",
     lifespan=lifespan,
 )

@@ -1,6 +1,6 @@
-# Gadgets Store — Mini E-Commerce Storefront (SQE Edition)
+# Gadgets Store — Mini E-Commerce Storefront
 
-A lightweight, local-first tech gadget e-commerce web application built with **FastAPI**, **SQLite**, and modular **Vanilla HTML5 / CSS3 / ES Modules**, engineered specifically for **Software Quality Engineering (SQE)** manual testing, boundary value analysis, equivalence partitioning, and automated regression testing.
+A lightweight, local-first tech gadget e-commerce web application built with **FastAPI**, **SQLite**, and modular **Vanilla HTML5 / CSS3 / ES Modules**, featuring full user authentication, product catalog search & filtering, persistent shopping cart, promo code engine, atomic checkout, and order history.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-121212?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-233C6B?style=flat-square&logo=fastapi&logoColor=white)
@@ -23,8 +23,8 @@ A lightweight, local-first tech gadget e-commerce web application built with **F
 ### Checkout Validation & Sticky Order Summary
 ![Checkout View](docs/screenshots/04-checkout.png)
 
-### Order History & Built-In SQE Base-State Reset / Defect Flag Controls
-![Order History and SQE Test Controls](docs/screenshots/05-orders-and-qa.png)
+### Order History & Built-In Test State Reset Controls
+![Order History and Test State Reset Controls](docs/screenshots/05-orders-and-qa.png)
 
 ---
 
@@ -35,7 +35,7 @@ A lightweight, local-first tech gadget e-commerce web application built with **F
 - **Shopping Cart (`FR-9` – `FR-12`)**: Persistent SQLite cart with integer-cent pricing (`price_cents`), quantity updates, item removal, clear cart, and stock-limit enforcement.
 - **Promo Code Engine (`FR-13` – `FR-15`)**: Supports active (`SAVE10` — 10% off) and expired (`EXPIRED20`) seeded codes, dynamic discount recalculation on cart edits, and automatic cleanup on empty cart.
 - **Atomic Checkout & Order History (`FR-16` – `FR-19`)**: Shipping and payment field validation, atomic SQLite transaction (`BEGIN IMMEDIATE`) stock verification & deduction, masked card storage (`•••• 4242` only — never stores full PAN/CVV), order confirmation receipts, and order history.
-- **SQE Testing Harness (`BS-1` – `BS-6` & v1.0 Defect Toggles)**: Collapsible footer **SQE Test Controls** bar and `/api/testing/*` endpoints for 1-click resets to any of 6 deterministic Base States and live toggling between **Build v1.0** (3 subtle realistic edge-case defects enabled) and **Build v1.1** (all fixed).
+- **Base State Reset Utility (`BS-1` – `BS-6`)**: Collapsible footer **Test State Reset** panel and `/api/testing/reset` endpoint for 1-click resets to any of 6 deterministic baseline states during testing.
 
 ---
 
@@ -109,16 +109,16 @@ On first launch, `store.db` is automatically created and seeded with 10 products
 | 4 | `GS-WRB-02` | PulseBand Fitness Tracker | Wearables | `$49.99` | `12` | Shared `Pulse` prefix multi-match |
 | 5 | `GS-PER-01` | Quantum Mechanical Keyboard | Peripherals | `$129.99` | **`0`** | **Out-of-Stock boundary (`0`)** |
 | 6 | `GS-PER-02` | GlidePro Wireless Mouse | Peripherals | `$64.99` | **`3`** | **Low-stock upper boundary (`3`)** |
-| 7 | `GS-ACC-01` | MagCharge 3-in-1 Dock | Accessories | `$59.99` | **`2`** | **Low-stock (`2`)** — `BS-4` & `BUG-02` |
+| 7 | `GS-ACC-01` | MagCharge 3-in-1 Dock | Accessories | `$59.99` | **`2`** | **Low-stock (`2`)** — used in `BS-4` |
 | 8 | `GS-ACC-02` | HyperLink USB-C 7-in-1 Hub | Accessories | `$34.99` | `20` | Mixed-case `USB-C` search |
 | 9 | `GS-SMH-01` | NanoDash 4K Action Cam | Smart Home | `$299.99` | **`1`** | **Last-unit (`1`)** & max price |
 | 10 | `GS-SMH-02` | LumiGlow RGB Smart Bulb | Smart Home | `$19.99` | `25` | Min price & `RGB` keyword |
 
 ---
 
-## SQE Base States (`BS-1` – `BS-6`)
+## Test Base States (`BS-1` – `BS-6`)
 
-Reset instantly from the collapsible **SQE Test Controls** bar in the footer, or via API:
+Reset instantly from the collapsible **Test State Reset (BS-1 – BS-6)** panel in the footer, or via API:
 
 ```bash
 curl -X POST "http://127.0.0.1:8000/api/testing/reset?state=BS-3"
@@ -135,18 +135,6 @@ curl -X POST "http://127.0.0.1:8000/api/testing/reset?state=BS-3"
 
 ---
 
-## Build v1.0 Seeded Edge-Case Defects (`backend/bugs_config.py`)
-
-Three subtle, realistic defects are enabled by default in **Build v1.0** so manual SQE test logs record genuine **Fail** outcomes. Toggle them off in [`backend/bugs_config.py`](backend/bugs_config.py) or live via the footer QA drawer to verify **Build v1.1** regression fixes:
-
-| Bug ID | Module | Violated Rule | Defect Behavior in Build v1.0 |
-| :--- | :--- | :---: | :--- |
-| **`BUG-01`** | Promo Engine | `FR-14` | Promo lookup omits `.strip().upper()` — `"save10"` or `" SAVE10 "` fails with `404 Promo code not found`. |
-| **`BUG-02`** | Shopping Cart | `FR-9` | `POST /api/cart/items` checks incoming `quantity <= stock` instead of `(existing + quantity) <= stock`, allowing cumulative stock bypass on repeated adds. |
-| **`BUG-03`** | Checkout | `FR-16` | `card_expiry` validates `MM/YY` syntax only and omits past-date validation, accepting expired cards like `01/20`. |
-
----
-
 ## Project Structure
 
 ```text
@@ -159,20 +147,21 @@ Gadgets-Store/
 │   ├── auth.py                 # scrypt hashing & HttpOnly SQLite session auth
 │   ├── seed.py                 # Seed data + BS-1..BS-6 deterministic reset builders
 │   ├── models.py               # Pydantic v2 request schemas & validators
-│   ├── bugs_config.py          # Build v1.0 vs v1.1 edge-case defect flags
 │   └── routers/
 │       ├── auth_routes.py      # /api/auth/*
 │       ├── product_routes.py   # /api/products/* & /api/categories
 │       ├── cart_routes.py      # /api/cart/* & /api/cart/promo
 │       ├── order_routes.py     # /api/orders/*
-│       └── testing_routes.py   # /api/testing/reset & /api/testing/bugs
+│       └── testing_routes.py   # /api/testing/reset (Base State helper)
 ├── frontend/
 │   ├── index.html              # Semantic HTML5 shell + native <dialog> overlays
 │   ├── styles.css              # Paperpillar-inspired CSS design system
 │   ├── assets/products/        # 10 local studio-lit gadget photographs
 │   └── js/                     # Modular native ES Modules (api, state, auth, catalog, cart, checkout, orders, app)
-├── docs/screenshots/           # Demo screenshots embedded in README
-└── tests/                      # Pytest automated test suite (16 tests)
+├── docs/
+│   ├── screenshots/            # Demo screenshots embedded in README
+│   └── sqe/                    # Software Test Plan & QA artifacts
+└── tests/                      # Pytest automated test suite
 ```
 
 ---
@@ -198,7 +187,6 @@ Gadgets-Store/
 | `POST` | `/api/orders` | Yes | Validate shipping/payment & place order atomically |
 | `GET` | `/api/orders` | Yes | List user's past orders |
 | `POST` | `/api/testing/reset?state=BS-1..6` | No | Reset DB & session to specified Base State |
-| `PATCH` | `/api/testing/bugs` | No | Toggle Build v1.0 defect flags live |
 
 ---
 
@@ -210,4 +198,3 @@ python -m pytest -v
 
 - Verifies all **19 Functional Requirements (`FR-1` – `FR-19`)** on isolated temporary SQLite databases.
 - Verifies all **6 Base States (`BS-1` – `BS-6`)**.
-- Includes dedicated defect-reproduction tests (`tests/test_bugs_v1.py`) confirming `BUG-01`, `BUG-02`, and `BUG-03` reproduce deterministically in Build v1.0.

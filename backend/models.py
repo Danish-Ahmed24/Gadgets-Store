@@ -7,8 +7,6 @@ from datetime import datetime, timezone
 
 from pydantic import BaseModel, Field, field_validator
 
-from backend import bugs_config
-
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 POSTAL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9\-\s]{2,8}[A-Za-z0-9]$")
 EXPIRY_RE = re.compile(r"^(0[1-9]|1[0-2])/(\d{2})$")
@@ -151,14 +149,6 @@ class CheckoutRequest(BaseModel):
         match = EXPIRY_RE.match(cleaned)
         if not match:
             raise ValueError("Expiry date must be in MM/YY format.")
-        month = int(match.group(1))
-        year = 2000 + int(match.group(2))
-
-        # BUG-03 (FR-16): When enabled, skips checking if card expiry is in the past.
-        if not bugs_config.BUG_CHECKOUT_ALLOWS_EXPIRED_CARD_DATE:
-            now = datetime.now(timezone.utc)
-            if (year, month) < (now.year, now.month):
-                raise ValueError("Card has expired. Please use a valid future expiry date.")
         return cleaned
 
     @field_validator("card_cvv")
@@ -168,9 +158,3 @@ class CheckoutRequest(BaseModel):
         if not cleaned.isdigit() or len(cleaned) not in (3, 4):
             raise ValueError("CVV must be 3 or 4 digits.")
         return cleaned
-
-
-class BugFlagsUpdateRequest(BaseModel):
-    bug_01: bool | None = None
-    bug_02: bool | None = None
-    bug_03: bool | None = None

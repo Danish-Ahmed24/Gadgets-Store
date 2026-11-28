@@ -27,7 +27,7 @@ def test_fr16_checkout_validation_rules(client: TestClient) -> None:
     assert r_card.status_code == 422
     assert "card_number" in r_card.json()["field_errors"]
 
-    # Expired card rejected when BUG-03 is False
+    # Expired card rejected (FR-16)
     r_exp = client.post("/api/orders", json={**VALID_CHECKOUT, "card_expiry": "01/20"})
     assert r_exp.status_code == 422
     assert "card_expiry" in r_exp.json()["field_errors"]

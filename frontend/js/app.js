@@ -42,18 +42,6 @@ function navigateTo(viewName) {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-async function syncQAFlags() {
-  try {
-    const info = await api.getTestingState();
-    const flags = info.bug_flags || {};
-    document.getElementById("flag-bug-01").checked = Boolean(flags["BUG-01"]);
-    document.getElementById("flag-bug-02").checked = Boolean(flags["BUG-02"]);
-    document.getElementById("flag-bug-03").checked = Boolean(flags["BUG-03"]);
-  } catch {
-    // Non-fatal
-  }
-}
-
 function initQAControls() {
   document.querySelectorAll("[data-reset-state]").forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -72,18 +60,6 @@ function initQAControls() {
         showToast(err.message, true);
       } finally {
         btn.disabled = false;
-      }
-    });
-  });
-
-  document.querySelectorAll("[data-bug-flag]").forEach((checkbox) => {
-    checkbox.addEventListener("change", async () => {
-      const key = checkbox.dataset.bugFlag;
-      try {
-        await api.updateBugFlags({ [key]: checkbox.checked });
-        showToast(`${key.toUpperCase().replace("_", "-")} ${checkbox.checked ? "enabled (v1.0)" : "disabled (v1.1 fix)"}.`);
-      } catch (err) {
-        showToast(err.message, true);
       }
     });
   });
@@ -137,7 +113,6 @@ async function bootstrap() {
   await Promise.all([
     initCatalog(() => renderCart()),
     refreshCart(),
-    syncQAFlags(),
   ]);
 }
 

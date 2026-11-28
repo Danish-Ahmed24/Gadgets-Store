@@ -21,7 +21,7 @@ def test_fr9_fr10_fr11_cart_boundaries_and_operations(client: TestClient) -> Non
     assert add_ok.status_code == 200
     assert add_ok.json()["subtotal_cents"] == 11998
 
-    # Cumulative add exceeding stock is blocked (FR-9 compliant when BUG-02 is False)
+    # Cumulative add exceeding stock is blocked (FR-9)
     add_over = client.post("/api/cart/items", json={"product_id": 7, "quantity": 1})
     assert add_over.status_code == 400
 
@@ -57,7 +57,7 @@ def test_fr13_fr14_fr15_promo_engine_and_recalculation(client: TestClient) -> No
     unk = client.post("/api/cart/promo", json={"code": "FAKE99"})
     assert unk.status_code == 404
 
-    # Valid promo with whitespace & lowercase normalized (FR-14 compliant when BUG-01 is False)
+    # Valid promo with whitespace & lowercase normalized (FR-14)
     applied = client.post("/api/cart/promo", json={"code": " save10 "})
     assert applied.status_code == 200
     data = applied.json()

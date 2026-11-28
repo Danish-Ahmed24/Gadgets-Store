@@ -77,10 +77,8 @@ export const api = {
   createOrder: (payload) => request("/api/orders", { method: "POST", body: payload }),
   listOrders: () => request("/api/orders"),
 
-  // SQE Testing Helpers
+  // Base State Reset Helpers
   getTestingState: () => request("/api/testing/state"),
   resetBaseState: (stateId) =>
     request(`/api/testing/reset?state=${encodeURIComponent(stateId)}`, { method: "POST" }),
-  updateBugFlags: (flags) =>
-    request("/api/testing/bugs", { method: "PATCH", body: flags }),
 };

@@ -415,7 +415,7 @@
         <button type="submit" class="btn btn-primary btn-lg btn-full" data-testid="login-submit-btn">Sign in</button>
 
         <div class="auth-helper">
-          <span>Seeded SQE account:</span>
+          <span>Demo account:</span>
           <button type="button" class="link-btn" id="fill-demo-user-btn" data-testid="fill-demo-user-btn">
             Fill Alex Tester credentials
           </button>
@@ -454,15 +454,15 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy">Gadgets Store · Local-First SQE Storefront · Free Standard Shipping</p>
+      <p class="footer-copy">Gadgets Store · Local-First E-Commerce Storefront · Free Standard Shipping</p>
 
       <details class="qa-drawer" id="qa-drawer" data-testid="qa-drawer">
         <summary class="qa-summary" data-testid="qa-drawer-toggle">
-          SQE Test Controls (Base States &amp; v1.0 Defect Flags)
+          Test State Reset (BS-1 – BS-6)
         </summary>
         <div class="qa-panel">
           <div class="qa-group">
-            <span class="qa-label">Reset to Base State</span>
+            <span class="qa-label">Reset Environment to Base State</span>
             <div class="qa-buttons" id="qa-state-buttons">
               <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-1" data-testid="reset-bs-1">BS-1 Guest</button>
               <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-2" data-testid="reset-bs-2">BS-2 Empty Cart</button>
@@ -470,24 +470,6 @@
               <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-4" data-testid="reset-bs-4">BS-4 Max + SAVE10</button>
               <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-5" data-testid="reset-bs-5">BS-5 Stock Edge</button>
               <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-6" data-testid="reset-bs-6">BS-6 Post-Order</button>
-            </div>
-          </div>
-
-          <div class="qa-group">
-            <span class="qa-label">Build v1.0 Seeded Edge-Case Bugs (Toggle off for v1.1 regression)</span>
-            <div class="qa-flags" id="qa-bug-flags">
-              <label class="qa-flag">
-                <input type="checkbox" data-bug-flag="bug_01" id="flag-bug-01" data-testid="flag-bug-01">
-                <span><strong>BUG-01</strong> Promo no trim/case</span>
-              </label>
-              <label class="qa-flag">
-                <input type="checkbox" data-bug-flag="bug_02" id="flag-bug-02" data-testid="flag-bug-02">
-                <span><strong>BUG-02</strong> Cart cumulative stock bypass</span>
-              </label>
-              <label class="qa-flag">
-                <input type="checkbox" data-bug-flag="bug_03" id="flag-bug-03" data-testid="flag-bug-03">
-                <span><strong>BUG-03</strong> Expired card date allowed</span>
-              </label>
             </div>
           </div>
         </div>
