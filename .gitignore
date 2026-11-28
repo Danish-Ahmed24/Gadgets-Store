@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# SQLite local runtime database (auto-created & seeded on startup)
+store.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Testing & caches
+.pytest_cache/
+.coverage
+htmlcov/
+.playwright-mcp/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

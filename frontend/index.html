@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gadgets Store — Precision Everyday Hardware</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121212'/%3E%3Ccircle cx='22' cy='10' r='5' fill='%23F15353'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css?v=4">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="top-utility">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span>English</span>
+        <span>USD ($)</span>
+      </div>
+      <div class="utility-right">
+        <span>Free Standard Shipping</span>
+        <span>Use code <strong>SAVE10</strong> for 10% off</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#catalog" class="brand" id="brand-home" data-testid="brand-logo">
+        <span class="brand-name">GADGETS STORE</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link is-active" data-nav="catalog" data-testid="nav-catalog">
+          Catalog
+        </button>
+        <button type="button" class="nav-link" data-nav="orders" data-testid="nav-orders">
+          Orders
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div id="auth-controls" class="auth-controls" data-testid="auth-controls">
+          <button type="button" class="btn btn-ghost btn-sm" id="open-login-btn" data-testid="header-login-btn">
+            Sign in
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="open-signup-btn" data-testid="header-signup-btn">
+            Create account
+          </button>
+        </div>
+
+        <button type="button" class="cart-trigger" id="open-cart-btn" data-testid="header-cart-btn" aria-label="Open shopping cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Cart</span>
+          <span class="cart-count tabular-nums" id="header-cart-count" data-testid="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="site-main">
+    <!-- VIEW 1: PRODUCT CATALOG -->
+    <section id="view-catalog" class="view container" data-view="catalog">
+      <!-- Paperpillar-inspired Editorial Bento Hero -->
+      <div class="hero-bento">
+        <div class="hero-main">
+          <div class="hero-main-copy">
+            <span class="hero-tag">2026 HARDWARE EDITION</span>
+            <h1 class="hero-display">Precision Everyday Tech</h1>
+            <p class="hero-lead">Curated studio audio, wearables, peripherals, and smart gear — apply <code>SAVE10</code> in cart for 10% off.</p>
+            <div class="hero-actions">
+              <a href="#catalog-grid-section" class="btn btn-pill-dark">EXPLORE COLLECTION</a>
+              <span class="hero-count tabular-nums" id="catalog-summary" data-testid="catalog-count">Loading catalog…</span>
+            </div>
+          </div>
+          <img class="hero-feature-img" src="/assets/products/pronoise-anc-headphones.jpg" alt="ProNoise ANC Headphones">
+        </div>
+
+        <div class="hero-side">
+          <button type="button" class="hero-mini-card hero-mini-slate" data-quick-category="Audio">
+            <div class="hero-mini-text">
+              <span class="hero-mini-label">SPOTLIGHT</span>
+              <strong>Studio<br>Audio</strong>
+            </div>
+            <img src="/assets/products/pulsebuds-mini-earbuds.jpg" alt="" aria-hidden="true">
+          </button>
+
+          <button type="button" class="hero-mini-card hero-mini-coral" data-quick-category="Wearables">
+            <div class="hero-mini-text">
+              <span class="hero-mini-label">DAILY ACTIVE</span>
+              <strong>Smart<br>Wearables</strong>
+            </div>
+            <img src="/assets/products/chronofit-oled-smartwatch.jpg" alt="" aria-hidden="true">
+          </button>
+        </div>
+      </div>
+
+      <div id="catalog-grid-section" class="catalog-section-head">
+        <h2 class="section-display">Trending Hardware</h2>
+        <div class="category-strip" id="category-pills" role="group" aria-label="Filter by category" data-testid="category-pills">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <search class="filter-bar" aria-label="Search and filter products">
+        <form id="filter-form" class="filter-form" novalidate>
+          <div class="filter-top-row">
+            <div class="search-cluster">
+              <label for="search-input" class="visually-hidden">Search products</label>
+              <div class="search-input-wrap">
+                <input
+                  type="search"
+                  id="search-input"
+                  name="q"
+                  placeholder="Search here (e.g. ANC, USB-C, Pulse)…"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  data-testid="search-input"
+                >
+                <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <label class="case-toggle" title="Toggle exact case matching">
+                <input type="checkbox" id="case-sensitive-toggle" name="case_sensitive" data-testid="case-sensitive-toggle">
+                <span>Match Case (Aa)</span>
+              </label>
+            </div>
+
+            <div class="filter-controls">
+              <div class="price-range">
+                <label for="min-price" class="inline-label">Min $</label>
+                <input type="text" inputmode="decimal" id="min-price" name="min_price" placeholder="0" data-testid="min-price-input">
+                <span class="range-sep" aria-hidden="true">–</span>
+                <label for="max-price" class="inline-label">Max $</label>
+                <input type="text" inputmode="decimal" id="max-price" name="max_price" placeholder="300" data-testid="max-price-input">
+              </div>
+
+              <label class="stock-toggle">
+                <input type="checkbox" id="in-stock-toggle" name="in_stock_only" data-testid="in-stock-toggle">
+                <span>In stock only</span>
+              </label>
+
+              <div class="sort-wrap">
+                <label for="sort-select" class="inline-label">Sort</label>
+                <select id="sort-select" name="sort" data-testid="sort-select">
+                  <option value="featured">Featured</option>
+                  <option value="price_asc">Price: Low to High</option>
+                  <option value="price_desc">Price: High to Low</option>
+                  <option value="name_asc">Name: A to Z</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-sm" data-testid="apply-filters-btn">Apply</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="reset-filters-btn" data-testid="reset-filters-btn">Reset</button>
+            </div>
+          </div>
+
+          <div id="filter-error" class="inline-alert is-error" role="alert" hidden data-testid="filter-error"></div>
+        </form>
+      </search>
+
+      <div id="product-grid" class="product-grid" data-testid="product-grid" aria-live="polite">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: CHECKOUT -->
+    <section id="view-checkout" class="view container" data-view="checkout" hidden>
+      <div class="view-header">
+        <button type="button" class="btn btn-ghost btn-sm" id="back-to-catalog-btn" data-testid="checkout-back-btn">
+          ← Back to Catalog
+        </button>
+        <h1 class="page-title">Checkout</h1>
+      </div>
+
+      <div class="checkout-layout">
+        <form id="checkout-form" class="checkout-form card-panel" novalidate data-testid="checkout-form" aria-labelledby="checkout-form-title">
+          <h2 id="checkout-form-title" class="visually-hidden">Shipping and payment details</h2>
+          <div id="checkout-form-alert" class="inline-alert is-error" role="alert" hidden data-testid="checkout-error"></div>
+
+          <fieldset class="form-section">
+            <legend>1. Shipping Information</legend>
+
+            <div class="field">
+              <label for="co-full-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="co-full-name" name="full_name" autocomplete="shipping name" required data-testid="checkout-fullname">
+              <p class="field-error" data-field-error="full_name"></p>
+            </div>
+
+            <div class="field">
+              <label for="co-address">Street Address <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="co-address" name="shipping_address" autocomplete="shipping street-address" required placeholder="420 Circuit Ave, Suite 4B" data-testid="checkout-address">
+              <p class="field-error" data-field-error="shipping_address"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="co-city">City <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="co-city" name="city" autocomplete="shipping address-level2" required data-testid="checkout-city">
+                <p class="field-error" data-field-error="city"></p>
+              </div>
+
+              <div class="field">
+                <label for="co-postal">Postal Code <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="co-postal" name="postal_code" autocomplete="shipping postal-code" autocorrect="off" spellcheck="false" required placeholder="78701" data-testid="checkout-postal">
+                <p class="field-error" data-field-error="postal_code"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="co-phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+              <span class="field-hint" id="co-phone-hint">10 to 15 digits (spaces or hyphens allowed).</span>
+              <input type="tel" id="co-phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="co-phone-hint" required placeholder="512-555-0199" data-testid="checkout-phone">
+              <p class="field-error" data-field-error="phone"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>2. Payment Details</legend>
+
+            <div class="field">
+              <label for="co-card">Card Number <span class="req" aria-hidden="true">*</span></label>
+              <span class="field-hint" id="co-card-hint">16 digits (test mode — never charged; only last 4 stored).</span>
+              <input type="text" id="co-card" name="card_number" inputmode="numeric" autocomplete="cc-number" autocorrect="off" spellcheck="false" aria-describedby="co-card-hint" required placeholder="4242 4242 4242 4242" data-testid="checkout-card">
+              <p class="field-error" data-field-error="card_number"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="co-expiry">Expiry Date <span class="req" aria-hidden="true">*</span></label>
+                <span class="field-hint" id="co-expiry-hint">Format: MM/YY (future date)</span>
+                <input type="text" id="co-expiry" name="card_expiry" inputmode="numeric" autocomplete="cc-exp" autocorrect="off" spellcheck="false" aria-describedby="co-expiry-hint" required placeholder="12/28" data-testid="checkout-expiry">
+                <p class="field-error" data-field-error="card_expiry"></p>
+              </div>
+
+              <div class="field">
+                <label for="co-cvv">CVV <span class="req" aria-hidden="true">*</span></label>
+                <span class="field-hint" id="co-cvv-hint">3 or 4 digits</span>
+                <input type="text" id="co-cvv" name="card_cvv" inputmode="numeric" autocomplete="cc-csc" autocorrect="off" spellcheck="false" aria-describedby="co-cvv-hint" required placeholder="123" data-testid="checkout-cvv">
+                <p class="field-error" data-field-error="card_cvv"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full" id="place-order-btn" data-testid="place-order-btn">
+            Place Order
+          </button>
+        </form>
+
+        <aside class="checkout-summary card-panel" aria-label="Order summary" data-testid="checkout-summary">
+          <h2 class="section-heading">Order Summary</h2>
+          <ul id="checkout-items-list" class="summary-items"></ul>
+          <dl class="totals-list tabular-nums">
+            <div class="totals-row">
+              <dt>Subtotal</dt>
+              <dd id="co-subtotal">$0.00</dd>
+            </div>
+            <div class="totals-row" id="co-discount-row" hidden>
+              <dt>Discount <span id="co-promo-tag" class="promo-pill"></span></dt>
+              <dd id="co-discount" class="text-success">-$0.00</dd>
+            </div>
+            <div class="totals-row">
+              <dt>Shipping</dt>
+              <dd>Free</dd>
+            </div>
+            <div class="totals-row totals-grand">
+              <dt>Total</dt>
+              <dd id="co-total" data-testid="checkout-total">$0.00</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ORDER CONFIRMATION -->
+    <section id="view-confirmation" class="view container" data-view="confirmation" hidden>
+      <div class="confirmation-card card-panel" id="confirmation-content" data-testid="order-confirmation">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 4: ORDER HISTORY -->
+    <section id="view-orders" class="view container" data-view="orders" hidden>
+      <div class="view-header">
+        <div>
+          <p class="eyebrow">Account Records</p>
+          <h1 class="page-title">Order History</h1>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="orders-shop-btn">
+          Browse Catalog
+        </button>
+      </div>
+      <div id="orders-list" class="orders-list" data-testid="orders-list">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- SLIDE-OVER CART DRAWER (Native <dialog> modal with light-dismiss) -->
+  <dialog id="cart-drawer" class="drawer" closedby="any" aria-labelledby="cart-drawer-title" data-testid="cart-drawer">
+    <div class="drawer-shell">
+      <header class="drawer-header">
+        <h1 id="cart-drawer-title" class="drawer-title">Shopping Cart</h1>
+        <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close cart" data-testid="close-cart-btn">
+          ✕
+        </button>
+      </header>
+
+      <div id="cart-alert" class="inline-alert is-error" role="alert" hidden data-testid="cart-error"></div>
+
+      <div id="cart-items-container" class="drawer-body" data-testid="cart-items">
+        <!-- Populated dynamically -->
+      </div>
+
+      <footer class="drawer-footer" id="cart-footer">
+        <form id="promo-form" class="promo-form" novalidate data-testid="promo-form">
+          <label for="promo-code-input" class="field-label-sm">Promo Code</label>
+          <div class="promo-input-row">
+            <input
+              type="text"
+              id="promo-code-input"
+              name="code"
+              placeholder="e.g. SAVE10"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              data-testid="promo-input"
+            >
+            <button type="submit" class="btn btn-secondary btn-sm" data-testid="promo-apply-btn">Apply</button>
+          </div>
+          <div id="promo-feedback" class="promo-feedback" role="status" aria-live="polite" data-testid="promo-feedback"></div>
+        </form>
+
+        <dl class="totals-list tabular-nums">
+          <div class="totals-row">
+            <dt>Subtotal</dt>
+            <dd id="cart-subtotal" data-testid="cart-subtotal">$0.00</dd>
+          </div>
+          <div class="totals-row" id="cart-discount-row" hidden>
+            <dt>
+              Discount
+              <span id="cart-promo-badge" class="promo-pill" data-testid="active-promo-badge"></span>
+              <button type="button" class="link-btn" id="remove-promo-btn" data-testid="remove-promo-btn">Remove</button>
+            </dt>
+            <dd id="cart-discount" class="text-success" data-testid="cart-discount">-$0.00</dd>
+          </div>
+          <div class="totals-row">
+            <dt>Shipping</dt>
+            <dd>Free</dd>
+          </div>
+          <div class="totals-row totals-grand">
+            <dt>Total</dt>
+            <dd id="cart-total" data-testid="cart-total">$0.00</dd>
+          </div>
+        </dl>
+
+        <div class="drawer-cta-group">
+          <button type="button" class="btn btn-primary btn-lg btn-full" id="proceed-checkout-btn" data-testid="proceed-checkout-btn">
+            Proceed to Checkout
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm btn-full" id="clear-cart-btn" data-testid="clear-cart-btn">
+            Clear Cart
+          </button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- AUTHENTICATION MODAL (Native <dialog> modal with light-dismiss) -->
+  <dialog id="auth-dialog" class="modal" closedby="any" aria-labelledby="auth-dialog-title" data-testid="auth-dialog">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <h1 id="auth-dialog-title" class="modal-title">Sign in</h1>
+        <button type="button" class="icon-btn" id="close-auth-btn" aria-label="Close dialog" data-testid="close-auth-btn">
+          ✕
+        </button>
+      </header>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" role="tab" id="tab-login" class="auth-tab is-active" aria-selected="true" data-auth-tab="login" data-testid="tab-login">
+          Sign in
+        </button>
+        <button type="button" role="tab" id="tab-signup" class="auth-tab" aria-selected="false" data-auth-tab="signup" data-testid="tab-signup">
+          Create account
+        </button>
+      </div>
+
+      <div id="auth-error" class="inline-alert is-error" role="alert" hidden data-testid="auth-error"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" novalidate data-testid="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" required autofocus data-testid="login-email">
+          <p class="field-error" data-field-error="email"></p>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="login-password">Password</label>
+            <button type="button" class="link-btn password-toggle" data-toggle-target="login-password" aria-pressed="false">Show</button>
+          </div>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required data-testid="login-password">
+          <p class="field-error" data-field-error="password"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full" data-testid="login-submit-btn">Sign in</button>
+
+        <div class="auth-helper">
+          <span>Seeded SQE account:</span>
+          <button type="button" class="link-btn" id="fill-demo-user-btn" data-testid="fill-demo-user-btn">
+            Fill Alex Tester credentials
+          </button>
+        </div>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="auth-form" novalidate hidden data-testid="signup-form">
+        <div class="field">
+          <label for="signup-name">Full Name</label>
+          <span class="field-hint" id="signup-name-hint">2 to 50 characters.</span>
+          <input type="text" id="signup-name" name="name" autocomplete="name" aria-describedby="signup-name-hint" required data-testid="signup-name">
+          <p class="field-error" data-field-error="name"></p>
+        </div>
+
+        <div class="field">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required data-testid="signup-email">
+          <p class="field-error" data-field-error="email"></p>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="signup-password">Password</label>
+            <button type="button" class="link-btn password-toggle" data-toggle-target="signup-password" aria-pressed="false">Show</button>
+          </div>
+          <span class="field-hint" id="signup-pw-hint">8–64 characters, at least 1 letter and 1 number.</span>
+          <input type="password" id="signup-password" name="password" autocomplete="new-password" aria-describedby="signup-pw-hint" required data-testid="signup-password">
+          <p class="field-error" data-field-error="password"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full" data-testid="signup-submit-btn">Create account</button>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">Gadgets Store · Local-First SQE Storefront · Free Standard Shipping</p>
+
+      <details class="qa-drawer" id="qa-drawer" data-testid="qa-drawer">
+        <summary class="qa-summary" data-testid="qa-drawer-toggle">
+          SQE Test Controls (Base States &amp; v1.0 Defect Flags)
+        </summary>
+        <div class="qa-panel">
+          <div class="qa-group">
+            <span class="qa-label">Reset to Base State</span>
+            <div class="qa-buttons" id="qa-state-buttons">
+              <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-1" data-testid="reset-bs-1">BS-1 Guest</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-2" data-testid="reset-bs-2">BS-2 Empty Cart</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-3" data-testid="reset-bs-3">BS-3 1 Item</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-4" data-testid="reset-bs-4">BS-4 Max + SAVE10</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-5" data-testid="reset-bs-5">BS-5 Stock Edge</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-reset-state="BS-6" data-testid="reset-bs-6">BS-6 Post-Order</button>
+            </div>
+          </div>
+
+          <div class="qa-group">
+            <span class="qa-label">Build v1.0 Seeded Edge-Case Bugs (Toggle off for v1.1 regression)</span>
+            <div class="qa-flags" id="qa-bug-flags">
+              <label class="qa-flag">
+                <input type="checkbox" data-bug-flag="bug_01" id="flag-bug-01" data-testid="flag-bug-01">
+                <span><strong>BUG-01</strong> Promo no trim/case</span>
+              </label>
+              <label class="qa-flag">
+                <input type="checkbox" data-bug-flag="bug_02" id="flag-bug-02" data-testid="flag-bug-02">
+                <span><strong>BUG-02</strong> Cart cumulative stock bypass</span>
+              </label>
+              <label class="qa-flag">
+                <input type="checkbox" data-bug-flag="bug_03" id="flag-bug-03" data-testid="flag-bug-03">
+                <span><strong>BUG-03</strong> Expired card date allowed</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
