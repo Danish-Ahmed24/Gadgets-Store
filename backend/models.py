@@ -149,6 +149,11 @@ class CheckoutRequest(BaseModel):
         match = EXPIRY_RE.match(cleaned)
         if not match:
             raise ValueError("Expiry date must be in MM/YY format.")
+        month = int(match.group(1))
+        year = 2000 + int(match.group(2))
+        now = datetime.now(timezone.utc)
+        if (year, month) < (now.year, now.month):
+            raise ValueError("Card has expired. Please use a valid future expiry date.")
         return cleaned
 
     @field_validator("card_cvv")

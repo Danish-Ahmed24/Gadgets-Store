@@ -34,7 +34,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title="Gadgets Store API",
     description="Local-first Mini E-Commerce Storefront selling tech gadgets.",
-    version="1.0.0",
+    version="1.1.0",
     lifespan=lifespan,
 )
 

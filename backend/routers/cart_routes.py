@@ -172,10 +172,10 @@ def add_cart_item(
         existing_qty = int(existing["quantity"]) if existing else 0
         new_qty = existing_qty + payload.quantity
 
-        if payload.quantity > available_stock:
+        if new_qty > available_stock:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Requested quantity exceeds available stock ({available_stock} available).",
+                detail=f"Requested quantity exceeds available stock ({available_stock} available; {existing_qty} already in cart).",
             )
 
         if existing:
@@ -278,7 +278,7 @@ def apply_promo(
                 detail="Cannot apply promo code to an empty cart.",
             )
 
-        lookup_code = payload.code
+        lookup_code = payload.code.strip().upper()
 
         promo = conn.execute(
             "SELECT * FROM promo_codes WHERE code = ?", (lookup_code,)
