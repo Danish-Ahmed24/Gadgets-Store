@@ -87,6 +87,16 @@ def serve_styles() -> FileResponse:
     return FileResponse(FRONTEND_DIR / "styles.css", media_type="text/css")
 
 
+@app.get("/favicon.ico")
+def serve_favicon_ico() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "assets" / "brand" / "favicon.ico", media_type="image/x-icon")
+
+
+@app.get("/favicon.svg")
+def serve_favicon_svg() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "assets" / "brand" / "favicon.svg", media_type="image/svg+xml")
+
+
 @app.get("/")
 def serve_index() -> FileResponse:
     return FileResponse(FRONTEND_DIR / "index.html", media_type="text/html")

@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gadgets Store — Precision Everyday Hardware</title>
+  <title>Gadgets Store - Everyday Hardware</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F2EFEB' stroke='%231B1B1B' stroke-width='2'/%3E%3Cpath d='M9 11v10M6 16h6M23 11v10M20 16h6' stroke='%23ED3833' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=9">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -16,7 +18,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#catalog" class="brand" id="brand-home" data-testid="brand-logo">
-        <span class="brand-glyph" aria-hidden="true">++</span>
+        <img src="/assets/brand/logo-mark.svg" alt="" width="24" height="24" class="brand-logo-img">
         <span class="brand-name">GADGETS STORE</span>
       </a>
 
@@ -58,37 +60,15 @@
     <!-- VIEW 1: PRODUCT CATALOG -->
     <section id="view-catalog" class="view container" data-view="catalog">
       <div class="editorial-hero">
-        <h1 class="masthead-display">PRECISION TECH<span class="masthead-reg" aria-hidden="true">®</span></h1>
-
-        <div class="editorial-meta-bar">
-          <div class="meta-col">
-            <span class="meta-kicker">EDITION</span>
-            <span class="meta-val">2026 HARDWARE ARCHIVE</span>
-          </div>
-
-          <div class="meta-col meta-col-wide">
-            <span class="meta-kicker">CURATORIAL NOTE</span>
-            <p class="meta-copy">Studio audio, wearables, peripherals, and smart gear — free standard shipping and <code>SAVE10</code> for 10% off in cart.</p>
-          </div>
-
-          <div class="meta-col">
-            <span class="meta-kicker">SPOTLIGHT INDEX</span>
-            <div class="meta-quick-links">
-              <button type="button" class="meta-link-btn" data-quick-category="Audio">Studio Audio ↗</button>
-              <button type="button" class="meta-link-btn" data-quick-category="Wearables">Smart Wearables ↗</button>
-            </div>
-          </div>
-
-          <div class="meta-col meta-col-end">
-            <span class="meta-kicker">CATALOG STATUS</span>
-            <span class="hero-count tabular-nums" id="catalog-summary" data-testid="catalog-count">Loading catalog…</span>
-          </div>
-        </div>
+        <h1 class="masthead-display">GADGETS STORE</h1>
       </div>
 
       <div id="catalog-grid-section" class="catalog-index-bar">
-        <div class="category-strip" id="category-pills" role="group" aria-label="Filter by category" data-testid="category-pills">
-          <!-- Populated dynamically -->
+        <div class="catalog-top-row">
+          <div class="category-strip" id="category-pills" role="group" aria-label="Filter by category" data-testid="category-pills">
+            <!-- Populated dynamically -->
+          </div>
+          <span class="hero-count tabular-nums" id="catalog-summary" data-testid="catalog-count">Loading catalog...</span>
         </div>
 
         <search class="filter-bar" aria-label="Search and filter products">
@@ -97,22 +77,22 @@
               <div class="search-cluster">
                 <label for="search-input" class="visually-hidden">Search products</label>
                 <div class="search-input-wrap">
+                  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
                   <input
                     type="search"
                     id="search-input"
                     name="q"
-                    placeholder="Search archive (e.g. ANC, USB-C, Pulse)…"
+                    placeholder="Search products (e.g. ANC, USB-C, Pulse)..."
                     autocorrect="off"
                     autocapitalize="none"
                     spellcheck="false"
                     data-testid="search-input"
                   >
-                  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  </svg>
                 </div>
-                <label class="case-toggle" title="Toggle exact case matching">
+                <label class="filter-chip case-toggle" title="Toggle exact case matching">
                   <input type="checkbox" id="case-sensitive-toggle" name="case_sensitive" data-testid="case-sensitive-toggle">
                   <span>Match Case (Aa)</span>
                 </label>
@@ -120,14 +100,15 @@
 
               <div class="filter-controls">
                 <div class="price-range">
-                  <label for="min-price" class="inline-label">Min $</label>
-                  <input type="text" inputmode="decimal" id="min-price" name="min_price" placeholder="0" data-testid="min-price-input">
-                  <span class="range-sep" aria-hidden="true">–</span>
-                  <label for="max-price" class="inline-label">Max $</label>
-                  <input type="text" inputmode="decimal" id="max-price" name="max_price" placeholder="300" data-testid="max-price-input">
+                  <span class="range-tag">Price $</span>
+                  <label for="min-price" class="visually-hidden">Minimum price</label>
+                  <input type="text" inputmode="decimal" id="min-price" name="min_price" placeholder="Min" data-testid="min-price-input">
+                  <span class="range-sep" aria-hidden="true">-</span>
+                  <label for="max-price" class="visually-hidden">Maximum price</label>
+                  <input type="text" inputmode="decimal" id="max-price" name="max_price" placeholder="Max" data-testid="max-price-input">
                 </div>
 
-                <label class="stock-toggle">
+                <label class="filter-chip stock-toggle">
                   <input type="checkbox" id="in-stock-toggle" name="in_stock_only" data-testid="in-stock-toggle">
                   <span>In stock only</span>
                 </label>
@@ -142,8 +123,10 @@
                   </select>
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-sm" data-testid="apply-filters-btn">Apply</button>
-                <button type="button" class="btn btn-ghost btn-sm" id="reset-filters-btn" data-testid="reset-filters-btn">Reset</button>
+                <div class="filter-actions">
+                  <button type="submit" class="btn btn-primary btn-sm filter-btn" data-testid="apply-filters-btn">Apply</button>
+                  <button type="button" class="btn btn-secondary btn-sm filter-btn" id="reset-filters-btn" data-testid="reset-filters-btn">Reset</button>
+                </div>
               </div>
             </div>
 
@@ -213,7 +196,7 @@
 
             <div class="field">
               <label for="co-card">Card Number <span class="req" aria-hidden="true">*</span></label>
-              <span class="field-hint" id="co-card-hint">16 digits (test mode — never charged; only last 4 stored).</span>
+              <span class="field-hint" id="co-card-hint">16 digits (test mode - never charged; only last 4 stored).</span>
               <input type="text" id="co-card" name="card_number" inputmode="numeric" autocomplete="cc-number" autocorrect="off" spellcheck="false" aria-describedby="co-card-hint" required placeholder="4242 4242 4242 4242" data-testid="checkout-card">
               <p class="field-error" data-field-error="card_number"></p>
             </div>
